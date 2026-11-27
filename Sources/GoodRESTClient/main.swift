@@ -1,8 +1,23 @@
 import GoodREST
+import Foundation
 
-let a = 17
-let b = 25
+struct Test: Codable, Sendable {
+    let id: String
+}
 
-let (result, code) = #stringify(a + b)
+struct GoodTESTClient: GoodRESTClient {
+    let baseURL = URL(string: "https://example.com/")!
 
-print("The value \(result) was produced by the code \"\(code)\"")
+    @GET("Test3")
+    func getTest3() async throws -> Test
+}
+
+@Client(GoodTESTClient.self)
+struct syntaxtest {
+    @GET("test")
+    func getTest() async throws -> Test
+
+    @GET("test2")
+    func getTest2() async throws
+
+}

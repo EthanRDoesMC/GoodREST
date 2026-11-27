@@ -6,7 +6,7 @@ import CompilerPluginSupport
 
 let package = Package(
     name: "GoodREST",
-    platforms: [.macOS(.v10_15), .iOS(.v13), .tvOS(.v13), .watchOS(.v6), .macCatalyst(.v13)],
+    platforms: [.macOS(.v12), .iOS(.v15), .tvOS(.v15), .watchOS(.v10), .macCatalyst(.v15)],
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
@@ -19,7 +19,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/swiftlang/swift-syntax.git", from: "604.0.0-latest"),
+        .package(url: "https://github.com/swiftlang/swift-syntax.git", from: "604.0.0-latest")
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -36,7 +36,9 @@ let package = Package(
         // Library that exposes a macro as part of its API, which is used in client programs.
         .target(
             name: "GoodREST", 
-            dependencies: ["GoodRESTMacros"],
+            dependencies: [
+                "GoodRESTMacros",
+            ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
             ],
