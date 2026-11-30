@@ -1,7 +1,9 @@
 # GoodREST
-## A straightforward, one-size-fits-most implementation of REST for Swift that focuses on getting you up and running instead of reinventing the wheel.
+A straightforward, one-size-fits-most implementation of REST for Swift that focuses on getting you up and running instead of reinventing the wheel.
 
 ### GoodREST is not ready for production usage yet!
+
+## About
 
 GoodREST is an architecture *around* networking and not necessarily a networking package. You can customize a lot and it doesn't really do anything you couldn't do from scratch in about half an hour with some clever thinking. The main reason it exists is so that you don't have to make it yourself. With that in mind, the features of GoodREST focus on providing stuff *you'd probably have to write anyway* (or that you wish you had the time to do so).
 
