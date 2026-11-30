@@ -15,7 +15,7 @@ public extension Endpoint {
 
         var request = URLRequest(url: url)
         request.httpMethod = method.rawValue
-        headers?.forEach { request.setValue($1, forHTTPHeaderField: $0) }
+        headers.forEach { request.setValue($1, forHTTPHeaderField: $0) }
 
         switch body {
         case .json(let fields):
@@ -45,7 +45,7 @@ public extension Endpoint {
         }
         components.queryItems = queryItems
         if case .none = body, case .post = method {
-            let encodedItems = queryItems?.map { item in
+            let encodedItems = queryItems.map { item in
                 let encodedValue = item.value?
                     .addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)?
                     .replacingOccurrences(of: ";", with: "%3B")

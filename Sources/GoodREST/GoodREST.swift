@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// A macro to automatically create and implement an ``Endpoint``, and optionally, its ``Endpoint/Response``, from a func, setting its method to GET.
+/// A macro to automatically create and implement an ``Endpoint``, and optionally, its ``Endpoint/Response``, from a `func`, setting its method to GET.
 @attached(peer, names: arbitrary)
 @attached(body)
 public macro GET(_ path: String) = #externalMacro(

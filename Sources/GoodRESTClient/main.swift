@@ -10,6 +10,14 @@ struct GoodTESTClient: GoodRESTClient {
 
     @GET("Test3")
     func getTest3() async throws -> Test
+
+    struct MyInfo: Codable, Sendable {
+        let id: String
+        let email: String
+    }
+
+    @GET("myinfo")
+    func getMyInfo() async throws -> MyInfo
 }
 
 @Client(GoodTESTClient.self)

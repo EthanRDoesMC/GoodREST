@@ -21,15 +21,19 @@ public struct CollectionBuilder<Element>: Sendable {
         expression
     }
 
-    static func buildOptional(_ components: [Element]?) -> [Element] {
+    public static func buildExpression(_ expression: Element?) -> [Element] {
+        expression.map { [$0] } ?? []
+    }
+
+    public static func buildOptional(_ components: [Element]?) -> [Element] {
         components ?? []
     }
 
-    static func buildEither(first components: [Element]) -> [Element] {
+    public static func buildEither(first components: [Element]) -> [Element] {
         components
     }
 
-    static func buildEither(second components: [Element]) -> [Element] {
+    public static func buildEither(second components: [Element]) -> [Element] {
         components
     }
 
